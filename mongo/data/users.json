@@ -1,0 +1,12 @@
+[
+  {
+    "userId": "user1",
+    "userName": "John",
+    "phoneNumber": "123456789"
+  },
+  {
+    "userId": "user2",
+    "userName": "Mark",
+    "phoneNumber": "987654321"
+  }
+]

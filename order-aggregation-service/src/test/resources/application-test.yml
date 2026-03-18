@@ -1,0 +1,22 @@
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 7.0.0
+
+spring:
+  data:
+    mongodb:
+      # Embedded MongoDB (Flapdoodle) overrides this automatically; value is required but ignored
+      uri: mongodb://localhost:27017/test_reactive_course
+
+app:
+  order-search-service:
+    base-url: http://localhost:${ORDER_SEARCH_PORT:9561}
+  product-info-service:
+    base-url: http://localhost:${PRODUCT_INFO_PORT:9562}
+    timeout-seconds: 2
+
+logging:
+  level:
+    com.griddynamics: DEBUG

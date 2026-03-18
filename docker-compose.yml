@@ -1,0 +1,54 @@
+version: '3'
+
+services:
+
+  mongo:
+    image: mongo
+    restart: always
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: pwd
+
+  mongoimport:
+    image: mongo
+    volumes:
+      - ./mongo/data/users.json:/src/data/users.json
+    command: >
+      bash -c "sleep 5 &&
+      mongoimport --host mongo --username root --password pwd --db admin --collection users --file /src/data/users.json --jsonArray"
+    depends_on:
+      - mongo
+
+  order-search-service:
+    build:
+      context: ./order-search-service
+      dockerfile: Dockerfile
+    image: order-search-service
+    ports:
+      - 8081:8080
+
+  product-info-service:
+    build:
+      context: ./product-info-service
+      dockerfile: Dockerfile
+    image: product-info-service
+    ports:
+      - 8082:8080
+
+  order-aggregation-service:
+    build:
+      context: ./order-aggregation-service
+      dockerfile: Dockerfile
+    image: order-aggregation-service
+    ports:
+      - 8083:8083
+    environment:
+      - MONGO_URI=mongodb://root:pwd@mongo:27017/admin
+      - ORDER_SEARCH_SERVICE_URL=http://order-search-service:8080
+      - PRODUCT_INFO_SERVICE_URL=http://product-info-service:8080
+    depends_on:
+      - mongo
+      - order-search-service
+      - product-info-service

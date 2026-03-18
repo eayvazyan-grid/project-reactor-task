@@ -1,0 +1,5 @@
+rootProject.name = 'reactive-paradigm'
+
+includeBuild 'order-search-service'
+includeBuild 'product-info-service'
+includeBuild 'order-aggregation-service'

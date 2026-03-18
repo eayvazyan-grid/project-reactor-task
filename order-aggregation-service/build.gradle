@@ -1,0 +1,68 @@
+plugins {
+    id 'org.springframework.boot' version '3.2.5'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'java'
+}
+
+group = 'com.griddynamics.reactive.course'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb-reactive'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.projectreactor:reactor-test'
+    testImplementation('org.wiremock:wiremock:3.4.2') {
+        exclude group: 'org.eclipse.jetty'
+        exclude group: 'org.eclipse.jetty.http2'
+    }
+    testImplementation 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+    testImplementation 'org.eclipse.jetty:jetty-server:11.0.20'
+    testImplementation 'org.eclipse.jetty:jetty-servlet:11.0.20'
+    testImplementation 'org.eclipse.jetty:jetty-servlets:11.0.20'
+    testImplementation 'org.eclipse.jetty:jetty-webapp:11.0.20'
+    testImplementation 'org.eclipse.jetty:jetty-alpn-server:11.0.20'
+    testImplementation 'org.eclipse.jetty:jetty-alpn-java-server:11.0.20'
+    testImplementation 'org.eclipse.jetty.http2:http2-server:11.0.20'
+    testImplementation 'de.flapdoodle.embed:de.flapdoodle.embed.mongo.spring3x:4.12.2'
+}
+
+configurations.testRuntimeClasspath {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.eclipse.jetty' &&
+                details.requested.name != 'jetty-bom') {
+            details.useVersion '11.0.20'
+        }
+        if (details.requested.group == 'org.eclipse.jetty.http2') {
+            details.useVersion '11.0.20'
+        }
+        if (details.requested.group == 'org.eclipse.jetty.toolchain') {
+            // keep toolchain as-is
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}

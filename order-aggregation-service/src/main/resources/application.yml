@@ -1,0 +1,20 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-aggregation-service
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/reactive_course}
+
+app:
+  order-search-service:
+    base-url: ${ORDER_SEARCH_SERVICE_URL:http://localhost:8081}
+  product-info-service:
+    base-url: ${PRODUCT_INFO_SERVICE_URL:http://localhost:8082}
+    timeout-seconds: 5
+
+logging:
+  level:
+    com.griddynamics: DEBUG
